@@ -1,0 +1,25 @@
+{
+  "name": "mixcast",
+  "version": "0.1.0",
+  "description": "Switcher multicamera, streaming multi-tujuan, dan cast yang berjalan di browser dengan bridge lokal untuk NDI/RTMP/SRT.",
+  "type": "module",
+  "private": true,
+  "mixcast": { "origins": ["https://cloudiswhite.github.io"] },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/unit.test.js"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "selfsigned": "^5.5.0",
+    "ws": "^8.23.4"
+  },
+  "optionalDependencies": {
+    "ffmpeg-static": "^5.3.0",
+    "grandi": "^2.0.2",
+    "koffi": "^3.6.0"
+  }
+}
