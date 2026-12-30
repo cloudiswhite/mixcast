@@ -1,0 +1,11 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>MixCast Program</title><link rel="icon" href="img/icon-64.png">
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}video{width:100%;height:100%;object-fit:contain;display:block}div{position:fixed;inset:auto 0 24px;display:flex;gap:10px;justify-content:center;transition:opacity .3s}body.idle div{opacity:0;pointer-events:none}body.idle{cursor:none}button{font:600 16px system-ui;padding:11px 18px;border:0;border-radius:6px;background:#eceef0;color:#16181b;cursor:pointer}</style></head>
+<body><video autoplay playsinline muted></video><div><button id="s">Nyalakan suara</button><button id="f">Layar penuh</button></div>
+<script>
+const v=document.querySelector('video'),s=document.getElementById('s'),f=document.getElementById('f');
+try{v.srcObject=window.opener.mixcastStream()}catch{document.body.innerHTML='<p style="color:#fff;font:16px system-ui;padding:24px">Buka jendela ini dari studio MixCast.</p>'}
+s.onclick=()=>{v.muted=!v.muted;s.textContent=v.muted?'Nyalakan suara':'Matikan suara'};
+f.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();v.ondblclick=f.onclick;
+let t;const w=()=>{document.body.classList.remove('idle');clearTimeout(t);t=setTimeout(()=>document.body.classList.add('idle'),2500)};onpointermove=w;onkeydown=w;w();
+setInterval(()=>{if(!window.opener||window.opener.closed)document.title='MixCast Program (studio ditutup)'},2000);
+</script></body></html>
